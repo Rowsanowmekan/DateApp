@@ -1,0 +1,66 @@
+﻿<Window x:Class="DateApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:DateApp.ViewModels"
+        Title="Работа с датой" Height="400" Width="500"
+        WindowStartupLocation="CenterScreen">
+    
+    <Window.DataContext>
+        <vm:MainViewModel />
+    </Window.DataContext>
+    
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Ввод даты -->
+        <GroupBox Header="Ввод даты" Grid.Row="0" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <TextBox Grid.Column="0" Margin="2" 
+                         Text="{Binding InputDay, UpdateSourceTrigger=PropertyChanged}"
+                         HorizontalContentAlignment="Center"
+                         VerticalContentAlignment="Center"/>
+                <TextBox Grid.Column="1" Margin="2" 
+                         Text="{Binding InputMonth, UpdateSourceTrigger=PropertyChanged}"
+                         HorizontalContentAlignment="Center"
+                         VerticalContentAlignment="Center"/>
+                <TextBox Grid.Column="2" Margin="2" 
+                         Text="{Binding InputYear, UpdateSourceTrigger=PropertyChanged}"
+                         HorizontalContentAlignment="Center"
+                         VerticalContentAlignment="Center"/>
+                <Button Grid.Column="3" Margin="5,2" Content="Создать дату" 
+                        Command="{Binding InitializeCommand}" Width="100"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Кнопки операций -->
+        <GroupBox Header="Операции" Grid.Row="1" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Margin="5" Content="+10 дней" Command="{Binding AddDaysCommand}" Width="100"/>
+                <Button Margin="5" Content="+1 месяц" Command="{Binding AddMonthsCommand}" Width="100"/>
+                <Button Margin="5" Content="+1 год" Command="{Binding AddYearsCommand}" Width="100"/>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Результат -->
+        <GroupBox Header="Результат" Grid.Row="2" Margin="0,0,0,10">
+            <TextBlock Text="{Binding DisplayDate}" FontSize="18" FontWeight="Bold" 
+                       HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5"/>
+        </GroupBox>
+
+        <!-- Статус -->
+        <TextBlock Grid.Row="3" Text="{Binding StatusMessage}" 
+                   TextWrapping="Wrap" Margin="0,5"/>
+    </Grid>
+</Window>
